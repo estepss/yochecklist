@@ -1,1061 +1,765 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>🎀 Sanrio Planner</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-<style>
-
-/* =======================================================
-                PALETA SANRIO CAFÉ
-======================================================= */
-
-:root{
-
---pink:#FFD9E8;
---pink2:#FFEAF2;
---pink3:#F8B7CF;
-
---purple:#E8D8FF;
---purple2:#DCC9FF;
-
---blue:#DFF6FF;
---yellow:#FFF4C5;
---cream:#FFFDF8;
-
---brown:#8A6D61;
-
---shadow:0 12px 30px rgba(0,0,0,.08);
-
---radius:24px;
-
-}
-
-*{
-
-margin:0;
-padding:0;
-box-sizing:border-box;
-
-font-family:'Nunito',sans-serif;
-
-}
-
-body{
-
-background:linear-gradient(
-135deg,
-#FFF8FB,
-#FFF6EE,
-#F6EEFF
-);
-
-min-height:100vh;
-
-overflow-x:hidden;
-
-color:#555;
-
-}
-
-body::before{
-
-content:"";
-
-position:fixed;
-
-width:100%;
-height:100%;
-
-left:0;
-top:0;
-
-background:
-radial-gradient(circle at 20% 20%,rgba(255,192,203,.35),transparent 35%),
-radial-gradient(circle at 80% 30%,rgba(204,236,255,.35),transparent 30%),
-radial-gradient(circle at 50% 80%,rgba(255,236,170,.30),transparent 30%);
-
-z-index:-2;
-
-}
-
-body::after{
-
-content:"";
-
-position:fixed;
-
-inset:0;
-
-background-image:
-
-radial-gradient(#ffffffaa 2px,transparent 2px);
-
-background-size:45px 45px;
-
-opacity:.35;
-
-z-index:-1;
-
-}
-
-/* ========================= */
-
-.container{
-
-display:flex;
-
-min-height:100vh;
-
-}
-
-/* ========================= */
-
-.sidebar{
-
-width:280px;
-
-background:rgba(255,255,255,.75);
-
-backdrop-filter:blur(14px);
-
-border-right:1px solid #fff;
-
-padding:30px;
-
-box-shadow:var(--shadow);
-
-display:flex;
-
-flex-direction:column;
-
-}
-
-.logo{
-
-text-align:center;
-
-margin-bottom:45px;
-
-}
-
-.logo h1{
-
-font-size:28px;
-
-color:#ff6ea8;
-
-}
-
-.logo p{
-
-font-size:14px;
-
-color:#999;
-
-margin-top:5px;
-
-}
-
-.menu{
-
-display:flex;
-
-flex-direction:column;
-
-gap:18px;
-
-}
-
-.menu button{
-
-border:none;
-
-background:white;
-
-padding:18px;
-
-border-radius:18px;
-
-font-size:16px;
-
-cursor:pointer;
-
-transition:.35s;
-
-box-shadow:var(--shadow);
-
-text-align:left;
-
-}
-
-.menu button:hover{
-
-transform:translateX(8px);
-
-background:var(--pink2);
-
-}
-
-.menu i{
-
-width:30px;
-
-color:#ff73ad;
-
-}
-
-/* ====================== */
-
-.main{
-
-flex:1;
-
-padding:40px;
-
-}
-
-/* ====================== */
-
-.header{
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-margin-bottom:35px;
-
-}
-
-.welcome{
-
-background:white;
-
-padding:30px;
-
-border-radius:var(--radius);
-
-box-shadow:var(--shadow);
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-}
-
-.welcome h2{
-
-font-size:32px;
-
-color:#ff75a8;
-
-}
-
-.welcome p{
-
-margin-top:10px;
-
-font-size:18px;
-
-}
-
-.time{
-
-text-align:right;
-
-}
-
-.time h3{
-
-font-size:40px;
-
-color:#ff75a8;
-
-}
-
-.time span{
-
-color:#888;
-
-}
-
-.cards{
-
-margin-top:35px;
-
-display:grid;
-
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-
-gap:25px;
-
-}
-
-.card{
-
-background:white;
-
-border-radius:28px;
-
-padding:25px;
-
-box-shadow:var(--shadow);
-
-transition:.35s;
-
-position:relative;
-
-overflow:hidden;
-
-}
-
-.card:hover{
-
-transform:translateY(-8px);
-
-}
-
-.card::before{
-
-content:"";
-
-position:absolute;
-
-right:-30px;
-top:-30px;
-
-width:120px;
-height:120px;
-
-background:#ffe4ef;
-
-border-radius:50%;
-
-}
-
-.card h3{
-
-position:relative;
-
-font-size:40px;
-
-color:#ff78b0;
-
-}
-
-.card p{
-
-position:relative;
-
-margin-top:10px;
-
-font-size:17px;
-
-color:#777;
-
-}
-
-.progress{
-
-margin-top:35px;
-
-background:white;
-
-padding:25px;
-
-border-radius:30px;
-
-box-shadow:var(--shadow);
-
-}
-
-.progress-bar{
-
-margin-top:20px;
-
-height:24px;
-
-background:#ffeaf3;
-
-border-radius:100px;
-
-overflow:hidden;
-
-}
-
-.progress-fill{
-
-height:100%;
-
-width:60%;
-
-background:linear-gradient(
-90deg,
-#ff95c1,
-#ffd97e,
-#cfefff
-);
-
-border-radius:100px;
-
-transition:.5s;
-
-}
-
-.quick-btn{
-
-width:100%;
-
-margin-bottom:15px;
-
-padding:15px;
-
-border:none;
-
-background:#FFEAF4;
-
-border-radius:18px;
-
-cursor:pointer;
-
-font-size:16px;
-
-transition:.3s;
-
-}
-
-.quick-btn:hover{
-
-background:#FFD9E8;
-
-transform:translateY(-3px);
-
-}
-
-#quote{
-
-font-size:18px;
-
-line-height:1.7;
-
-color:#666;
-
-font-style:italic;
-
-}
-  .task-form{
-
-display:flex;
-
-flex-direction:column;
-
-gap:15px;
-
-}
-
-.task-form input,
-.task-form textarea,
-.task-form select{
-
-padding:15px;
-
-border:none;
-
-background:#FFF7FB;
-
-border-radius:18px;
-
-font-size:15px;
-
-outline:none;
-
-}
-
-.row{
-
-display:grid;
-
-grid-template-columns:1fr 1fr;
-
-gap:15px;
-
-}
-
-.addButton{
-
-background:#CFA8FF;
-
-color:white;
-
-border:none;
-
-padding:18px;
-
-border-radius:18px;
-
-cursor:pointer;
-
-font-size:17px;
-
-transition:.3s;
-
-}
-
-.addButton:hover{
-
-transform:translateY(-4px);
-
-background:#B78DF5;
-
-}
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YoChecklist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    :root {
+      --bg: #fff8fb;
+      --panel: #ffffff;
+      --panel-soft: #fff0f6;
+      --text: #3f3540;
+      --muted: #837886;
+      --pink: #ff75ad;
+      --pink-dark: #e95f97;
+      --mint: #dff8ef;
+      --blue: #e7f6ff;
+      --yellow: #fff3c7;
+      --purple: #efe5ff;
+      --danger: #f06464;
+      --border: #f2dfe8;
+      --shadow: 0 16px 38px rgba(132, 82, 105, .12);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Nunito", system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 196, 218, .55), transparent 32rem),
+        radial-gradient(circle at top right, rgba(204, 239, 255, .7), transparent 30rem),
+        linear-gradient(135deg, #fffaf7, var(--bg));
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .app {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    .brand h1 {
+      color: var(--pink-dark);
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .clock {
+      min-width: 190px;
+      text-align: right;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .clock strong {
+      display: block;
+      color: var(--text);
+      font-size: 26px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(300px, 410px) 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, .88);
+      border: 1px solid rgba(255, 255, 255, .8);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .panel h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .task-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      outline: none;
+      color: var(--text);
+      background: #fffdfd;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 4px rgba(255, 117, 173, .14);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      border-radius: 14px;
+      color: white;
+      background: var(--pink);
+      font-weight: 800;
+      transition: transform .2s, background .2s;
+    }
+
+    .primary-btn:hover {
+      background: var(--pink-dark);
+      transform: translateY(-2px);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: var(--panel);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--pink-dark);
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .filters {
+      display: inline-flex;
+      padding: 5px;
+      border-radius: 14px;
+      background: var(--panel-soft);
+      gap: 4px;
+    }
+
+    .filter-btn {
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: 11px;
+      color: var(--muted);
+      background: transparent;
+      font-weight: 800;
+    }
+
+    .filter-btn.active {
+      color: var(--pink-dark);
+      background: white;
+      box-shadow: 0 6px 16px rgba(132, 82, 105, .10);
+    }
+
+    .clear-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 11px;
+      color: var(--danger);
+      background: #fff0f0;
+      font-weight: 800;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .task {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      align-items: start;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: white;
+      box-shadow: 0 10px 22px rgba(132, 82, 105, .08);
+    }
+
+    .task.completed {
+      background: #fbfbfb;
+      opacity: .82;
+    }
+
+    .check {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--pink);
+      border-radius: 9px;
+      color: transparent;
+      background: white;
+      margin-top: 2px;
+    }
+
+    .task.completed .check {
+      color: white;
+      background: var(--pink);
+    }
+
+    .task h3 {
+      font-size: 18px;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .task.completed h3 {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .task p {
+      color: var(--muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--blue);
+    }
+
+    .badge.alta {
+      background: #ffe0e6;
+      color: #b83053;
+    }
+
+    .badge.media {
+      background: var(--yellow);
+      color: #906c00;
+    }
+
+    .badge.baja {
+      background: var(--mint);
+      color: #287055;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      color: var(--muted);
+      background: var(--panel-soft);
+    }
+
+    .icon-btn:hover {
+      color: var(--pink-dark);
+      background: #ffe1ed;
+    }
+
+    .icon-btn.delete:hover {
+      color: white;
+      background: var(--danger);
+    }
+
+    .empty {
+      padding: 34px 20px;
+      text-align: center;
+      color: var(--muted);
+      border: 2px dashed var(--border);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .65);
+    }
+
+    .progress {
+      height: 14px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #f4e4eb;
+      margin-top: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--pink), #8bd8c0);
+      transition: width .25s;
+    }
+
+    @media (max-width: 860px) {
+      .topbar, .toolbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .clock {
+        text-align: left;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .app {
+        width: min(100% - 20px, 1160px);
+        padding-top: 18px;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        width: 100%;
+      }
+
+      .filter-btn {
+        flex: 1;
+        padding: 0 8px;
+      }
+
+      .task {
+        grid-template-columns: auto 1fr;
+      }
+
+      .actions {
+        grid-column: 2;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>YoChecklist</h1>
+        <p id="greeting">Tus tareas guardadas en este navegador.</p>
+      </div>
+      <div class="clock">
+        <strong id="clock">00:00</strong>
+        <span id="date">Hoy</span>
+      </div>
+    </header>
 
-<div class="container">
-<!-- ===== SIDEBAR ===== -->
+    <main class="layout">
+      <section class="panel">
+        <h2>Nueva tarea</h2>
+        <form class="task-form" id="taskForm">
+          <div class="field">
+            <label for="taskTitle">Titulo</label>
+            <input id="taskTitle" type="text" placeholder="Ej. Revisar inventario" autocomplete="off" required>
+          </div>
 
-<aside class="sidebar">
+          <div class="field">
+            <label for="taskDescription">Descripcion</label>
+            <textarea id="taskDescription" placeholder="Detalles opcionales"></textarea>
+          </div>
 
-    <div class="logo">
+          <div class="row">
+            <div class="field">
+              <label for="taskPriority">Prioridad</label>
+              <select id="taskPriority">
+                <option value="Alta">Alta</option>
+                <option value="Media" selected>Media</option>
+                <option value="Baja">Baja</option>
+              </select>
+            </div>
 
-        <h1>🎀 Sanrio Planner</h1>
+            <div class="field">
+              <label for="taskDate">Fecha</label>
+              <input id="taskDate" type="date">
+            </div>
+          </div>
 
-        <p>cute productivity café</p>
+          <button class="primary-btn" type="submit">
+            <i class="fa-solid fa-plus"></i>
+            Agregar tarea
+          </button>
+        </form>
 
-    </div>
+        <div class="progress" aria-label="Progreso de tareas">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </section>
 
-    <div class="menu">
+      <section>
+        <div class="stats">
+          <div class="stat">
+            <strong id="totalTasks">0</strong>
+            <span>Total</span>
+          </div>
+          <div class="stat">
+            <strong id="pendingTasks">0</strong>
+            <span>Pendientes</span>
+          </div>
+          <div class="stat">
+            <strong id="doneTasks">0</strong>
+            <span>Completadas</span>
+          </div>
+        </div>
 
-        <button>
-            <i class="fa-solid fa-house"></i>
-            Dashboard
+        <div class="panel">
+          <div class="toolbar">
+            <div class="filters" aria-label="Filtros">
+              <button class="filter-btn active" type="button" data-filter="all">Todas</button>
+              <button class="filter-btn" type="button" data-filter="pending">Pendientes</button>
+              <button class="filter-btn" type="button" data-filter="completed">Hechas</button>
+            </div>
+            <button class="clear-btn" id="clearCompleted" type="button">
+              Limpiar hechas
+            </button>
+          </div>
+
+          <div class="task-list" id="taskList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="taskTemplate">
+    <article class="task">
+      <button class="check" type="button" title="Marcar tarea">
+        <i class="fa-solid fa-check"></i>
+      </button>
+      <div>
+        <h3></h3>
+        <p></p>
+        <div class="meta"></div>
+      </div>
+      <div class="actions">
+        <button class="icon-btn edit" type="button" title="Editar tarea">
+          <i class="fa-solid fa-pen"></i>
         </button>
-
-        <button>
-            <i class="fa-solid fa-list-check"></i>
-            Mis tareas
+        <button class="icon-btn delete" type="button" title="Eliminar tarea">
+          <i class="fa-solid fa-trash"></i>
         </button>
-
-        <button>
-            <i class="fa-solid fa-note-sticky"></i>
-            Notas
-        </button>
-
-        <button>
-            <i class="fa-solid fa-calendar"></i>
-            Calendario
-        </button>
-
-        <button>
-            <i class="fa-solid fa-chart-pie"></i>
-            Estadísticas
-        </button>
-
-        <button>
-            <i class="fa-solid fa-gear"></i>
-            Configuración
-        </button>
-
-    </div>
-
-    <div style="margin-top:auto;text-align:center;">
-
-        <img
-        src="https://i.imgur.com/F3Q8P4K.png"
-        width="150">
-
-        <p style="margin-top:10px;color:#888;">
-            One task at a time 🌸
-        </p>
-
-    </div>
-
-</aside>
-
-<!-- ===== MAIN ===== -->
-
-<main class="main">
-
-<div class="header">
-
-<h1 style="color:#ff72ad;">
-☕ My Productivity Café
-</h1>
-
-<div>
-
-<button style="
-background:#FFD9E8;
-border:none;
-padding:12px 22px;
-border-radius:15px;
-cursor:pointer;
-font-size:16px;
-">
-
-🌙 Dark Mode
-
-</button>
-
-</div>
-
-</div>
-
-<!-- ===================== -->
-
-<section class="welcome">
-
-<div>
-
-<h2 id="greeting">
-
-Hola, estep
-
-</h2>
-
-<p>
-
-Little steps every day make big dreams come true.
-
-</p>
-
-</div>
-
-<div class="time">
-
-<h3 id="clock">
-
-00:00
-
-</h3>
-
-<span id="date">
-
-26 Junio 2026
-
-</span>
-
-</div>
-
-</section>
-
-<!-- ===================== -->
-
-<section class="cards">
-
-<div class="card">
-
-<h3 id="tasks">
-
-15
-
-</h3>
-
-<p>
-
-🎀 Total de tareas
-
-</p>
-
-</div>
-
-<div class="card">
-
-<h3 id="pending">
-
-4
-
-</h3>
-
-<p>
-
-💜 Pendientes
-
-</p>
-
-</div>
-
-<div class="card">
-
-<h3 id="progress">
-
-11
-
-</h3>
-
-<p>
-
-🌸 Completadas
-
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>
-
-72%
-
-</h3>
-
-<p>
-
-⭐ Productividad
-
-</p>
-
-</div>
-
-</section>
-
-<!-- ===================== -->
-<section class="card">
-
-<h2>💜 Nueva tarea</h2>
-
-<br>
-
-<div class="task-form">
-
-<input
-id="taskTitle"
-type="text"
-placeholder="Nombre de la tarea">
-
-<textarea
-id="taskDescription"
-placeholder="Descripción"></textarea>
-
-<div class="row">
-
-<select id="taskPriority">
-
-<option>Alta</option>
-<option>Media</option>
-<option>Baja</option>
-
-</select>
-
-<input
-type="date"
-id="taskDate">
-
-</div>
-
-<input
-id="taskOwner"
-placeholder="Responsable">
-
-<button
-onclick="addTask()"
-class="addButton">
-
-Agregar tarea
-
-</button>
-
-</div>
-
-</section>
-<section class="progress">
-
-<h2>
-
-☁️ Progreso General
-
-</h2>
-
-<div class="progress-bar">
-
-<div
-class="progress-fill"
-id="progressFill">
-
-</div>
-
-</div>
-
-<p style="margin-top:15px;">
-
-Has completado el
-
-<strong>
-
-72%
-
-</strong>
-
-de tus actividades.
-
-🎉
-
-</p>
-
-</section>
-
-<!-- ===================== -->
-
-<section
-style="
-margin-top:40px;
-display:grid;
-grid-template-columns:2fr 1fr;
-gap:25px;
-">
-
-<div
-style="
-background:white;
-padding:25px;
-border-radius:30px;
-box-shadow:var(--shadow);
-">
-
-<h2>
-
-📋 Actividades de hoy
-
-</h2>
-
-<br>
-
-<div id="taskContainer">
-
-<p style="padding:15px;background:#FFF4F8;border-radius:15px;">
-☐ Diseñar Dashboard Power BI
-</p>
-
-<br>
-
-<p style="padding:15px;background:#F7F1FF;border-radius:15px;">
-☐ Crear flujo Power Automate
-</p>
-
-<br>
-
-<p style="padding:15px;background:#EAF9FF;border-radius:15px;">
-☑ Revisar documentación
-</p>
-
-</div>
-
-</div>
-
-<div
-style="
-background:white;
-padding:25px;
-border-radius:30px;
-box-shadow:var(--shadow);
-">
-
-<h2>
-
-🌸 Notitas
-
-</h2>
-
-<br>
-
-<textarea
-style="
-width:100%;
-height:230px;
-border:none;
-resize:none;
-outline:none;
-background:#FFFDF8;
-padding:15px;
-border-radius:15px;
-font-size:15px;
-"
-placeholder="Escribe aquí..."></textarea>
-
-</div>
-
-</section>
-<!-- ===================== -->
-
-<section
-style="
-margin-top:35px;
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:25px;
-">
-
-<div class="card">
-
-<h2>✨ Acciones rápidas</h2>
-
-<br>
-
-<button class="quick-btn">
-➕ Nueva tarea
-</button>
-
-<button class="quick-btn">
-📝 Nueva nota
-</button>
-
-<button class="quick-btn">
-📊 Ver estadísticas
-</button>
-
-<button class="quick-btn">
-📅 Calendario
-</button>
-
-</div>
-
-<div class="card">
-
-<h2>🌸 Frase del día</h2>
-
-<br>
-
-<p id="quote">
-
-"Dream big, start small, stay cute."
-
-</p>
-
-</div>
-
-<div class="card">
-
-<h2>🎯 Objetivo semanal</h2>
-
-<br>
-
-<h1
-style="
-color:#ff73ad;
-font-size:48px;
-">
-
-82%
-
-</h1>
-
-<p>
-
-Vas increíble 💖
-
-</p>
-
-</div>
-
-</section>
+      </div>
+    </article>
+  </template>
 
   <script>
+    const STORAGE_KEY = "yochecklist.tasks.v1";
 
-function actualizarHora(){
+    const form = document.getElementById("taskForm");
+    const titleInput = document.getElementById("taskTitle");
+    const descriptionInput = document.getElementById("taskDescription");
+    const priorityInput = document.getElementById("taskPriority");
+    const dateInput = document.getElementById("taskDate");
+    const taskList = document.getElementById("taskList");
+    const template = document.getElementById("taskTemplate");
+    const filterButtons = document.querySelectorAll(".filter-btn");
 
-const ahora=new Date();
+    let tasks = loadTasks();
+    let activeFilter = "all";
+    let editingId = null;
 
-const hora=ahora.getHours().toString().padStart(2,"0");
+    function loadTasks() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (error) {
+        return [];
+      }
+    }
 
-const minutos=ahora.getMinutes().toString().padStart(2,"0");
+    function saveTasks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
 
-document.getElementById("clock").innerHTML=
+    function createId() {
+      if (window.crypto && window.crypto.randomUUID) {
+        return window.crypto.randomUUID();
+      }
 
-hora+":"+minutos;
+      return Date.now().toString(36) + Math.random().toString(36).slice(2);
+    }
 
-const fecha=ahora.toLocaleDateString("es-PE",{
+    function formatDate(value) {
+      if (!value) return "";
 
-weekday:"long",
+      const date = new Date(value + "T00:00:00");
+      return date.toLocaleDateString("es-PE", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
 
-day:"numeric",
+    function filteredTasks() {
+      if (activeFilter === "pending") {
+        return tasks.filter(task => !task.completed);
+      }
 
-month:"long",
+      if (activeFilter === "completed") {
+        return tasks.filter(task => task.completed);
+      }
 
-year:"numeric"
+      return tasks;
+    }
 
-});
+    function renderTasks() {
+      taskList.innerHTML = "";
 
-document.getElementById("date").innerHTML=fecha;
+      const visibleTasks = filteredTasks();
 
-}
+      if (visibleTasks.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = tasks.length === 0
+          ? "Todavia no tienes tareas. Crea la primera."
+          : "No hay tareas en este filtro.";
+        taskList.appendChild(empty);
+        updateStats();
+        return;
+      }
 
-setInterval(actualizarHora,1000);
+      visibleTasks
+        .sort((a, b) => Number(a.completed) - Number(b.completed) || b.createdAt - a.createdAt)
+        .forEach(task => {
+          const node = template.content.firstElementChild.cloneNode(true);
+          node.classList.toggle("completed", task.completed);
+          node.querySelector("h3").textContent = task.title;
+          node.querySelector("p").textContent = task.description || "Sin descripcion";
 
-actualizarHora();
+          const meta = node.querySelector(".meta");
+          const priority = document.createElement("span");
+          priority.className = "badge " + task.priority.toLowerCase();
+          priority.textContent = task.priority;
+          meta.appendChild(priority);
 
-const frases=[
+          if (task.date) {
+            const date = document.createElement("span");
+            date.className = "badge";
+            date.textContent = formatDate(task.date);
+            meta.appendChild(date);
+          }
 
-"Dream big, start small. 🌸",
+          node.querySelector(".check").addEventListener("click", () => toggleTask(task.id));
+          node.querySelector(".edit").addEventListener("click", () => editTask(task.id));
+          node.querySelector(".delete").addEventListener("click", () => deleteTask(task.id));
+          taskList.appendChild(node);
+        });
 
-"You are doing amazing today! ☕",
+      updateStats();
+    }
 
-"Every task completed is one step closer. 💖",
+    function updateStats() {
+      const completed = tasks.filter(task => task.completed).length;
+      const pending = tasks.length - completed;
+      const percent = tasks.length ? Math.round((completed / tasks.length) * 100) : 0;
 
-"Small progress is still progress. 🎀",
+      document.getElementById("totalTasks").textContent = tasks.length;
+      document.getElementById("pendingTasks").textContent = pending;
+      document.getElementById("doneTasks").textContent = completed;
+      document.getElementById("progressFill").style.width = percent + "%";
+    }
 
-"Stay cozy and productive. ☁️",
+    function resetForm() {
+      form.reset();
+      priorityInput.value = "Media";
+      editingId = null;
+      form.querySelector(".primary-btn").innerHTML = '<i class="fa-solid fa-plus"></i> Agregar tarea';
+      titleInput.focus();
+    }
 
-"Believe in yourself every single day. ⭐"
+    function addOrUpdateTask(event) {
+      event.preventDefault();
 
-];
+      const title = titleInput.value.trim();
+      if (!title) return;
 
-document.getElementById("quote").innerHTML=
+      const data = {
+        title,
+        description: descriptionInput.value.trim(),
+        priority: priorityInput.value,
+        date: dateInput.value
+      };
 
-frases[Math.floor(Math.random()*frases.length)];
+      if (editingId) {
+        tasks = tasks.map(task => task.id === editingId ? { ...task, ...data } : task);
+      } else {
+        tasks.push({
+          id: createId(),
+          ...data,
+          completed: false,
+          createdAt: Date.now()
+        });
+      }
 
-const hora=new Date().getHours();
+      saveTasks();
+      resetForm();
+      renderTasks();
+    }
 
-let saludo="Hola";
+    function toggleTask(id) {
+      tasks = tasks.map(task => task.id === id ? { ...task, completed: !task.completed } : task);
+      saveTasks();
+      renderTasks();
+    }
 
-if(hora<12){
+    function editTask(id) {
+      const task = tasks.find(item => item.id === id);
+      if (!task) return;
 
-saludo="Buenos días";
+      editingId = id;
+      titleInput.value = task.title;
+      descriptionInput.value = task.description;
+      priorityInput.value = task.priority;
+      dateInput.value = task.date;
+      form.querySelector(".primary-btn").innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Guardar cambios';
+      titleInput.focus();
+    }
 
-}
+    function deleteTask(id) {
+      tasks = tasks.filter(task => task.id !== id);
+      if (editingId === id) {
+        resetForm();
+      }
+      saveTasks();
+      renderTasks();
+    }
 
-else if(hora<19){
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent = now.toLocaleTimeString("es-PE", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      document.getElementById("date").textContent = now.toLocaleDateString("es-PE", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
 
-saludo="Buenas tardes";
+      const hour = now.getHours();
+      const greeting = hour < 12 ? "Buenos dias" : hour < 19 ? "Buenas tardes" : "Buenas noches";
+      document.getElementById("greeting").textContent = greeting + ", tus tareas se guardan aqui.";
+    }
 
-}
+    form.addEventListener("submit", addOrUpdateTask);
 
-else{
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        renderTasks();
+      });
+    });
 
-saludo="Buenas noches";
+    document.getElementById("clearCompleted").addEventListener("click", () => {
+      tasks = tasks.filter(task => !task.completed);
+      saveTasks();
+      renderTasks();
+    });
 
-}
-
-document.getElementById("greeting").innerHTML=
-
-saludo+", estep";
-
-</script>
-
-</main>
-
-</div>
-
+    updateClock();
+    setInterval(updateClock, 1000);
+    renderTasks();
+  </script>
 </body>
-
 </html>
-  
